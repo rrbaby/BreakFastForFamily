@@ -1,0 +1,105 @@
+<!--pages/admin/order-manage/order-manage.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">📦 订单管理</text>
+    <text class="subtitle">查看所有订单、更新状态</text>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-bar">
+    <view 
+      class="filter-item {{filterStatus === 'all' ? 'active' : ''}}"
+      bindtap="onFilterChange"
+      data-status="all"
+    >
+      全部
+    </view>
+    <view 
+      class="filter-item {{filterStatus === 'pending' ? 'active' : ''}}"
+      bindtap="onFilterChange"
+      data-status="pending"
+    >
+      待处理
+    </view>
+    <view
+      class="filter-item {{filterStatus === 'preparing' ? 'active' : ''}}"
+      bindtap="onFilterChange"
+      data-status="preparing"
+    >
+      已确认
+    </view>
+    <view 
+      class="filter-item {{filterStatus === 'completed' ? 'active' : ''}}"
+      bindtap="onFilterChange"
+      data-status="completed"
+    >
+      已完成
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <block wx:for="{{orders}}" wx:key="_id">
+      <view class="order-item card">
+        <view class="order-header">
+          <view class="header-left">
+            <view class="order-info">
+              <text class="order-id">订单 #{{index + 1}}</text>
+              <text class="order-time">{{item.orderTimeStr}}</text>
+            </view>
+            <view class="user-info" wx:if="{{item.userInfo}}">
+              <text class="user-nickname">{{item.userInfo.nickName || '未知用户'}}</text>
+              <text class="user-role">{{item.userInfo.role || '成员'}}</text>
+            </view>
+          </view>
+          <view class="order-status status-{{item.status}}">
+            {{item.statusText}}
+          </view>
+        </view>
+        
+        <view class="order-items">
+          <block wx:for="{{item.items}}" wx:key="name" wx:for-item="orderItem">
+            <view class="order-detail">
+              <view class="detail-image" wx:if="{{orderItem.image}}">
+                <image src="{{orderItem.image}}" mode="aspectFill" />
+              </view>
+              <view class="detail-image placeholder" wx:else>
+                <text>🍳</text>
+              </view>
+              <view class="detail-info">
+                <text class="detail-name">{{orderItem.name}}</text>
+                <text class="detail-quantity">x{{orderItem.quantity}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+        
+        <view class="order-footer">
+          <text class="order-total">共 {{item.totalCount}} 份</text>
+          <button
+            class="btn-update"
+            bindtap="onUpdateStatus"
+            data-id="{{item._id}}"
+            data-status="{{item.status}}"
+          >
+            {{item.status === 'pending' ? '确认' : item.status === 'preparing' ? '完成订单' : '重新制作'}}
+          </button>
+        </view>
+
+        <view class="order-actions">
+          <button class="btn-detail" bindtap="onViewDetail" data-index="{{index}}">
+            详情
+          </button>
+          <button class="btn-reject" bindtap="onRejectOrder" data-id="{{item._id}}" wx:if="{{item.status === 'pending' || item.status === 'preparing'}}">
+            退回
+          </button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="empty-tip" wx:if="{{orders.length === 0}}">
+    <text>暂无订单</text>
+    <text class="hint">下拉刷新试试</text>
+  </view>
+</view>

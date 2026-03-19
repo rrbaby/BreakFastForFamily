@@ -1,0 +1,93 @@
+<!--pages/order-detail/order-detail.wxml-->
+<view class="container" wx:if="{{!loading && order}}">
+  <view class="card header">
+    <text class="title">订单详情</text>
+  </view>
+
+  <!-- 订单基本信息 -->
+  <view class="card info-section">
+    <view class="info-row">
+      <text class="label">订单状态</text>
+      <text class="value status-{{order.status}}">{{order.statusText || getStatusText(order.status)}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">下单时间</text>
+      <text class="value">{{formatTime(order.createdAt)}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">餐次类型</text>
+      <text class="value">{{getMealTypeText(order.mealType)}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">用餐日期</text>
+      <text class="value">{{order.orderDate}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">下单人</text>
+      <text class="value">{{order.userName || '未知用户'}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.notes}}">
+      <text class="label">订单备注</text>
+      <text class="value">{{order.notes}}</text>
+    </view>
+  </view>
+
+  <!-- 订单菜品列表 -->
+  <view class="card items-section">
+    <text class="section-title">订单菜品</text>
+    <view class="items-list">
+      <block wx:for="{{order.items}}" wx:key="name">
+        <view class="item-row">
+          <view class="item-info">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-quantity">x{{item.quantity}}</text>
+          </view>
+          <view class="item-notes" wx:if="{{item.notes}}">
+            <text class="notes-text">{{item.notes}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+    <view class="items-total">
+      <text class="total-label">共计</text>
+      <text class="total-value">{{getTotalCount()}} 份</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions-section">
+    <button class="btn-copy" bindtap="copyOrderInfo">复制订单信息</button>
+
+    <!-- 撤销订单按钮：只有待接单状态且是自己的订单才显示 -->
+    <button
+      class="btn-cancel"
+      wx:if="{{order.status === 'pending' && order.userId === userInfo.openId}}"
+      bindtap="cancelOrder"
+    >
+      撤销订单
+    </button>
+
+    <!-- 主厨操作按钮 -->
+    <block wx:if="{{hasOrderManagePermission}}">
+      <button
+        class="btn-accept"
+        wx:if="{{order.status === 'pending'}}"
+        bindtap="acceptOrder"
+      >
+        接单
+      </button>
+      <button
+        class="btn-complete"
+        wx:if="{{order.status === 'processing'}}"
+        bindtap="completeOrder"
+      >
+        完成订单
+      </button>
+    </block>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-container" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

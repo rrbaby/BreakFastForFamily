@@ -1,0 +1,134 @@
+<!--pages/admin/menu-edit/menu-edit.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">{{action === 'edit' ? '✏️ 编辑菜品' : '➕ 添加菜品'}}</text>
+    <text class="subtitle">{{action === 'edit' ? '修改菜品信息' : '添加新的菜品到菜单'}}</text>
+  </view>
+
+  <view class="form-section">
+    <!-- 餐次选择 -->
+    <view class="form-group">
+      <text class="form-label">所属餐次 *</text>
+      <view class="meal-type-selector">
+        <view
+          class="meal-type-item {{item.key === formData.mealType ? 'active' : ''}}"
+          wx:for="{{mealTypes}}"
+          wx:key="key"
+          bindtap="selectMealType"
+          data-mealtype="{{item.key}}"
+        >
+          {{item.name}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 菜品名称 -->
+    <view class="form-group">
+      <text class="form-label">菜品名称 *</text>
+      <input
+        class="form-input"
+        placeholder="请输入菜品名称"
+        value="{{formData.name}}"
+        data-field="name"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <!-- 菜品描述 -->
+    <view class="form-group">
+      <text class="form-label">菜品描述</text>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入菜品描述（选填）"
+        value="{{formData.description}}"
+        data-field="description"
+        bindinput="onInputChange"
+        maxlength="100"
+      />
+    </view>
+
+    <!-- 菜品分类 -->
+    <view class="form-group">
+      <text class="form-label">菜品分类 *</text>
+      <scroll-view class="category-scroll" scroll-x>
+        <view class="category-list">
+          <view
+            class="category-item {{item === formData.category ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="*this"
+            bindtap="selectCategory"
+            data-category="{{item}}"
+          >
+            {{item}}
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 菜品价格 -->
+    <view class="form-group">
+      <text class="form-label">菜品价格 (元) *</text>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="请输入价格，如：3.5"
+        value="{{formData.price}}"
+        data-field="price"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <!-- 排序 -->
+    <view class="form-group">
+      <text class="form-label">排序</text>
+      <input
+        class="form-input"
+        type="number"
+        placeholder="数字越小越靠前，默认10"
+        value="{{formData.sort}}"
+        data-field="sort"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-group">
+      <text class="form-label">菜品图片</text>
+      <view class="image-upload" bindtap="onChooseImage">
+        <image src="{{formData.imageUrl}}" mode="aspectFill" wx:if="{{formData.imageUrl}}" />
+        <view class="upload-placeholder" wx:else>
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传图片</text>
+        </view>
+      </view>
+      <view class="form-tip">建议尺寸：400x400，支持 JPG、PNG 格式</view>
+    </view>
+
+    <!-- 状态 -->
+    <view class="form-group">
+      <text class="form-label">状态</text>
+      <view class="status-selector">
+        <view
+          class="status-item {{formData.status === 'active' ? 'active' : ''}}"
+          bindtap="onStatusChange"
+          data-status="active"
+        >
+          上架
+        </view>
+        <view
+          class="status-item {{formData.status === 'inactive' ? 'active' : ''}}"
+          bindtap="onStatusChange"
+          data-status="inactive"
+        >
+          下架
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-buttons">
+    <button class="btn-cancel" bindtap="onCancel">取消</button>
+    <button class="btn-submit" bindtap="onSubmit">保存</button>
+  </view>
+</view>

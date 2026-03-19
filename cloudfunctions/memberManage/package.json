@@ -1,0 +1,7 @@
+{
+  "name": "memberManage",
+  "version": "1.0.0",
+  "description": "成员管理功能",
+  "main": "index.js",
+  "dependencies": {}
+}

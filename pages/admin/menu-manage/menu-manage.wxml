@@ -1,0 +1,92 @@
+<!--pages/admin/menu-manage/menu-manage.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">📋 菜单管理</text>
+    <text class="subtitle">管理所有餐品</text>
+  </view>
+
+  <!-- 餐次筛选 -->
+  <view class="meal-filter">
+    <view
+      class="meal-filter-item {{selectedMealType === 'all' ? 'active' : ''}}"
+      bindtap="filterByMeal"
+      data-mealtype="all"
+    >
+      全部
+    </view>
+    <view
+      class="meal-filter-item {{selectedMealType === 'breakfast' ? 'active' : ''}}"
+      bindtap="filterByMeal"
+      data-mealtype="breakfast"
+    >
+      早餐
+    </view>
+    <view
+      class="meal-filter-item {{selectedMealType === 'lunch' ? 'active' : ''}}"
+      bindtap="filterByMeal"
+      data-mealtype="lunch"
+    >
+      午餐
+    </view>
+    <view
+      class="meal-filter-item {{selectedMealType === 'dinner' ? 'active' : ''}}"
+      bindtap="filterByMeal"
+      data-mealtype="dinner"
+    >
+      晚餐
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-list">
+    <block wx:for="{{menuList}}" wx:key="_id">
+      <view class="menu-item card" bindtap="onEditMenu" data-id="{{item._id}}">
+        <view class="menu-item-left">
+          <view class="menu-image" wx:if="{{item.imageUrl}}">
+            <image src="{{item.imageUrl}}" mode="aspectFill" />
+          </view>
+          <view class="menu-image placeholder" wx:else>
+            <text>🍽️</text>
+          </view>
+          <view class="menu-status {{item.status === 'active' ? 'active' : 'inactive'}}">
+            {{item.status === 'active' ? '上架' : '下架'}}
+          </view>
+        </view>
+
+        <view class="menu-item-content">
+          <view class="menu-header">
+            <text class="menu-name">{{item.name}}</text>
+            <text class="menu-meal-type">{{item.mealType === 'breakfast' ? '早餐' : item.mealType === 'lunch' ? '午餐' : '晚餐'}}</text>
+          </view>
+          <text class="menu-category">{{item.category}}</text>
+          <text class="menu-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          <view class="menu-footer">
+            <text class="menu-price">¥{{item.priceDisplay}}</text>
+            <text class="menu-sort">排序: {{item.sort}}</text>
+          </view>
+        </view>
+
+        <view class="menu-item-right">
+          <text class="edit-icon">✏️</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-tip" wx:if="{{menuList.length === 0 && !loading}}">
+    <text class="empty-icon">📋</text>
+    <text>暂无菜单</text>
+    <text class="hint">点击右下角按钮添加菜品</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 新增菜品按钮 -->
+  <view class="add-menu-btn" bindtap="onAddMenu">
+    <text class="add-icon">➕</text>
+  </view>
+</view>

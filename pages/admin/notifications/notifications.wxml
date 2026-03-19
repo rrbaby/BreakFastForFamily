@@ -1,0 +1,31 @@
+<!--pages/admin/notifications/notifications.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">📢 订单通知</text>
+    <text class="subtitle">最新的订单通知信息</text>
+    <button class="btn-clear" bindtap="clearAll">清除全部</button>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && notifications.length === 0}}">
+    <text>暂无通知</text>
+  </view>
+
+  <view class="notifications" wx:if="{{!loading && notifications.length > 0}}">
+    <block wx:for="{{notifications}}" wx:key="_id">
+      <view class="notification-item {{item.status === 'read' ? 'read' : 'unread'}}">
+        <view class="notification-content">
+          <text class="message">{{item.message}}</text>
+          <text class="time">{{formatTime(item.createTime)}}</text>
+        </view>
+        <view class="notification-actions" wx:if="{{item.status === 'pending'}}">
+          <button class="btn-mark" data-id="{{item._id}}" data-index="{{index}}" 
+                  bindtap="markAsRead">标记已读</button>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

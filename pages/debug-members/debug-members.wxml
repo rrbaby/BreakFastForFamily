@@ -1,0 +1,78 @@
+<!--pages/debug-members/debug-members.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">家庭成员调试页面</text>
+    <text class="subtitle">家庭ID: {{familyInfo.familyId}}</text>
+  </view>
+
+  <view class="actions">
+    <button class="btn-debug" bindtap="addDebugLog">📝 输出调试日志</button>
+    <button class="btn-cleanup" bindtap="cleanupDuplicateMembers">🧹 清理重复成员</button>
+    <button class="btn-refresh" bindtap="loadAllData">🔄 刷新数据</button>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">活跃家庭成员 ({{familyMembers.length}})</text>
+    </view>
+    <view class="member-list">
+      <block wx:for="{{familyMembers}}" wx:key="_id">
+        <view class="member-card">
+          <view class="member-avatar" wx:if="{{item.avatar}}">
+            <image src="{{item.avatar}}" mode="aspectFill" />
+          </view>
+          <view class="member-info">
+            <text class="member-name">{{item.nickname || '未设置'}}</text>
+            <text class="member-detail">userId: {{item.userId}}</text>
+            <text class="member-detail">身份: {{item.identity || '未设置'}}</text>
+            <text class="member-detail">角色: {{item.role}}</text>
+            <text class="member-detail">状态: {{item.status}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">所有成员 ({{allMembers.length}})</text>
+    </view>
+    <view class="member-list">
+      <block wx:for="{{allMembers}}" wx:key="_id">
+        <view class="member-card {{item.status === 'inactive' ? 'inactive' : ''}}">
+          <view class="member-info">
+            <text class="member-name">{{item.nickname || '未设置'}}</text>
+            <text class="member-detail">ID: {{item._id}}</text>
+            <text class="member-detail">userId: {{item.userId}}</text>
+            <text class="member-detail">身份: {{item.identity || '未设置'}}</text>
+            <text class="member-detail">角色: {{item.role}}</text>
+            <text class="member-detail">状态: {{item.status}}</text>
+            <text class="member-detail">创建时间: {{item.createTime}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">用户表数据 ({{users.length}})</text>
+    </view>
+    <view class="user-list">
+      <block wx:for="{{users}}" wx:key="_id">
+        <view class="user-card">
+          <view class="user-info">
+            <text class="user-name">{{item.nickname || '未设置'}}</text>
+            <text class="user-detail">ID: {{item._id}}</text>
+            <text class="user-detail">openId: {{item.openId}}</text>
+            <text class="user-detail">头像: {{item.avatar ? '有' : '无'}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

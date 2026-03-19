@@ -1,0 +1,128 @@
+<view class="chef-config-container">
+  <!-- 权限检查 -->
+  <view wx:if="{{!hasPermission}}" class="no-permission">
+    <view class="no-permission-content">
+      <text class="no-permission-icon">🔒</text>
+      <text class="no-permission-text">您没有主厨配置权限</text>
+      <text class="no-permission-desc">请联系家庭管理员为您开通权限</text>
+    </view>
+  </view>
+
+  <view wx:else class="chef-config-content">
+    <!-- 页面标题和说明 -->
+    <view class="page-header">
+      <text class="page-title">主厨配置管理</text>
+      <text class="page-desc">为每个餐次配置对应的主厨，订单将自动通知对应主厨</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-container">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 主厨配置列表 -->
+    <view wx:else class="config-list">
+      <!-- 早餐配置 -->
+      <view class="config-item">
+        <view class="meal-info">
+          <view class="meal-icon breakfast">早</view>
+          <view class="meal-details">
+            <text class="meal-name">早餐主厨</text>
+            <text class="meal-time">06:00 - 10:00</text>
+          </view>
+        </view>
+        <picker
+          class="chef-picker"
+          range="{{pickerOptions}}"
+          range-key="nickName"
+          value="{{pickerIndices.breakfast}}"
+          bindchange="selectChef"
+          data-mealtype="breakfast"
+        >
+          <view class="picker-display">
+            <text wx:if="{{pickerIndices.breakfast >= 0 && pickerOptions[pickerIndices.breakfast]}}" class="selected-chef">
+              {{pickerOptions[pickerIndices.breakfast].nickName}}
+            </text>
+            <text wx:else class="placeholder">请选择主厨</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 午餐配置 -->
+      <view class="config-item">
+        <view class="meal-info">
+          <view class="meal-icon lunch">午</view>
+          <view class="meal-details">
+            <text class="meal-name">午餐主厨</text>
+            <text class="meal-time">11:00 - 14:00</text>
+          </view>
+        </view>
+        <picker
+          class="chef-picker"
+          range="{{pickerOptions}}"
+          range-key="nickName"
+          value="{{pickerIndices.lunch}}"
+          bindchange="selectChef"
+          data-mealtype="lunch"
+        >
+          <view class="picker-display">
+            <text wx:if="{{pickerIndices.lunch >= 0 && pickerOptions[pickerIndices.lunch]}}" class="selected-chef">
+              {{pickerOptions[pickerIndices.lunch].nickName}}
+            </text>
+            <text wx:else class="placeholder">请选择主厨</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 晚餐配置 -->
+      <view class="config-item">
+        <view class="meal-info">
+          <view class="meal-icon dinner">晚</view>
+          <view class="meal-details">
+            <text class="meal-name">晚餐主厨</text>
+            <text class="meal-time">17:00 - 21:00</text>
+          </view>
+        </view>
+        <picker
+          class="chef-picker"
+          range="{{pickerOptions}}"
+          range-key="nickName"
+          value="{{pickerIndices.dinner}}"
+          bindchange="selectChef"
+          data-mealtype="dinner"
+        >
+          <view class="picker-display">
+            <text wx:if="{{pickerIndices.dinner >= 0 && pickerOptions[pickerIndices.dinner]}}" class="selected-chef">
+              {{pickerOptions[pickerIndices.dinner].nickName}}
+            </text>
+            <text wx:else class="placeholder">请选择主厨</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <view wx:if="{{hasChanges}}" class="save-buttons">
+        <button class="btn secondary" bindtap="cancelChanges">取消</button>
+        <button class="btn primary" bindtap="confirmConfig">确认保存</button>
+      </view>
+      <view wx:else>
+        <button class="btn secondary" bindtap="loadChefConfig">刷新配置</button>
+      </view>
+    </view>
+
+    <!-- 配置说明 -->
+    <view class="config-guide">
+      <view class="guide-title">配置说明：</view>
+      <view class="guide-item">• 主厨配置后，该餐次的订单将自动通知对应主厨</view>
+      <view class="guide-item">• 主厨可以接收订单通知并进行处理</view>
+      <view class="guide-item">• 支持为不同餐次配置不同的主厨</view>
+      <view class="guide-item">• 配置立即生效，无需重启应用</view>
+    </view>
+  </view>
+</view>

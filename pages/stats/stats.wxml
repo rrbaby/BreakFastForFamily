@@ -1,0 +1,278 @@
+<view class="stats-container">
+  <!-- 权限检查 -->
+  <view wx:if="{{!hasPermission}}" class="no-permission">
+    <view class="no-permission-content">
+      <image src="/images/no-permission.png" class="no-permission-icon"></image>
+      <text class="no-permission-text">您没有查看数据统计的权限</text>
+      <text class="no-permission-desc">请联系家庭管理员为您开通权限</text>
+    </view>
+  </view>
+
+  <view wx:else class="stats-content">
+    <!-- 日期选择器 -->
+    <view class="date-range-selector">
+      <view class="date-item">
+        <text class="date-label">开始日期</text>
+        <picker mode="date" value="{{dateRange.startDate}}" bindchange="onDateChange" data-field="startDate">
+          <view class="date-picker">{{dateRange.startDate || '选择开始日期'}}</view>
+        </picker>
+      </view>
+      <text class="date-separator">至</text>
+      <view class="date-item">
+        <text class="date-label">结束日期</text>
+        <picker mode="date" value="{{dateRange.endDate}}" bindchange="onDateChange" data-field="endDate">
+          <view class="date-picker">{{dateRange.endDate || '选择结束日期'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 统计类型切换 -->
+    <view class="tab-container">
+      <view 
+        class="tab-item {{currentTab === 'hot_dishes' ? 'active' : ''}}"
+        data-tab="hot_dishes"
+        bindtap="switchTab"
+      >
+        热门菜品
+      </view>
+      <view 
+        class="tab-item {{currentTab === 'member_preferences' ? 'active' : ''}}"
+        data-tab="member_preferences"
+        bindtap="switchTab"
+      >
+        个人喜好
+      </view>
+      <view 
+        class="tab-item {{currentTab === 'meal_frequency' ? 'active' : ''}}"
+        data-tab="meal_frequency"
+        bindtap="switchTab"
+      >
+        点餐频次
+      </view>
+      <view 
+        class="tab-item {{currentTab === 'order_trends' ? 'active' : ''}}"
+        data-tab="order_trends"
+        bindtap="switchTab"
+      >
+        订单趋势
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-container">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">数据加载中...</text>
+    </view>
+
+    <!-- 热门菜品统计 -->
+    <view wx:if="{{currentTab === 'hot_dishes' && !loading}}" class="stats-section">
+      <view class="section-header">
+        <text class="section-title">热门菜品排行</text>
+        <button class="export-btn" size="mini" bindtap="exportData">导出数据</button>
+      </view>
+      
+      <view wx:if="{{hotDishes.length === 0}}" class="empty-data">
+        <text class="empty-text">暂无数据</text>
+      </view>
+      
+      <view wx:else class="dishes-list">
+        <view wx:for="{{hotDishes}}" wx:key="menuId" class="dish-item">
+          <view class="dish-rank">
+            <text class="rank-number">{{index + 1}}</text>
+          </view>
+          <view class="dish-info">
+            <text class="dish-name">{{item.menuInfo.name}}</text>
+            <text class="dish-stats">
+              被点 {{item.totalQuantity}} 次 · {{item.popularity}}% 的点单率
+            </text>
+          </view>
+          <view class="dish-popularity">
+            <view class="popularity-bar">
+              <view class="popularity-fill" style="width: {{item.popularity}}%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 个人喜好统计 -->
+    <view wx:if="{{currentTab === 'member_preferences' && !loading}}" class="stats-section">
+      <view class="section-header">
+        <text class="section-title">个人点餐喜好</text>
+        <button class="export-btn" size="mini" bindtap="exportData">导出数据</button>
+      </view>
+      
+      <view wx:if="{{memberPreferences.length === 0}}" class="empty-data">
+        <text class="empty-text">暂无数据</text>
+      </view>
+      
+      <view wx:else class="member-preferences">
+        <view wx:for="{{memberPreferences}}" wx:key="memberId" class="member-item">
+          <view class="member-header">
+            <image class="member-avatar" src="{{item.memberInfo.userInfo.avatarUrl || '/images/default-avatar.png'}}"></image>
+            <view class="member-info">
+              <text class="member-name">{{item.memberInfo.userInfo.nickName}}</text>
+              <text class="member-identity">{{item.memberInfo.identity}}</text>
+            </view>
+            <text class="member-orders">共 {{item.totalOrders}} 单</text>
+          </view>
+          
+          <view wx:if="{{item.favoriteDishes.length > 0}}" class="favorite-dishes">
+            <text class="favorite-title">最爱菜品：</text>
+            <view wx:for="{{item.favoriteDishes}}" wx:key="menuId" class="favorite-dish">
+              <text class="dish-name">{{item.menuInfo.name}}</text>
+              <text class="dish-count">({{item.totalQuantity}}次)</text>
+            </view>
+          </view>
+          
+          <view class="meal-distribution">
+            <text class="distribution-title">点餐分布：</text>
+            <view class="distribution-bars">
+              <view class="distribution-item">
+                <text>早餐</text>
+                <view class="distribution-bar">
+                  <view class="distribution-fill" style="width: {{(item.mealTypeDistribution.breakfast / item.totalOrders) * 100 || 0}}%"></view>
+                </view>
+                <text class="distribution-count">{{item.mealTypeDistribution.breakfast}}</text>
+              </view>
+              <view class="distribution-item">
+                <text>午餐</text>
+                <view class="distribution-bar">
+                  <view class="distribution-fill" style="width: {{(item.mealTypeDistribution.lunch / item.totalOrders) * 100 || 0}}%"></view>
+                </view>
+                <text class="distribution-count">{{item.mealTypeDistribution.lunch}}</text>
+              </view>
+              <view class="distribution-item">
+                <text>晚餐</text>
+                <view class="distribution-bar">
+                  <view class="distribution-fill" style="width: {{(item.mealTypeDistribution.dinner / item.totalOrders) * 100 || 0}}%"></view>
+                </view>
+                <text class="distribution-count">{{item.mealTypeDistribution.dinner}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 点餐频次统计 -->
+    <view wx:if="{{currentTab === 'meal_frequency' && !loading}}" class="stats-section">
+      <view class="section-header">
+        <text class="section-title">点餐频次分析</text>
+        <button class="export-btn" size="mini" bindtap="exportData">导出数据</button>
+      </view>
+      
+      <view wx:if="{{!mealFrequency.totalOrders}}" class="empty-data">
+        <text class="empty-text">暂无数据</text>
+      </view>
+      
+      <view wx:else class="meal-frequency">
+        <view class="overview-cards">
+          <view class="overview-card">
+            <text class="card-value">{{mealFrequency.totalOrders}}</text>
+            <text class="card-label">总订单数</text>
+          </view>
+          <view class="overview-card">
+            <text class="card-value">{{mealFrequency.mealTypeDistribution.breakfast}}</text>
+            <text class="card-label">早餐订单</text>
+          </view>
+          <view class="overview-card">
+            <text class="card-value">{{mealFrequency.mealTypeDistribution.lunch}}</text>
+            <text class="card-label">午餐订单</text>
+          </view>
+          <view class="overview-card">
+            <text class="card-value">{{mealFrequency.mealTypeDistribution.dinner}}</text>
+            <text class="card-label">晚餐订单</text>
+          </view>
+        </view>
+        
+        <view class="distribution-chart">
+          <text class="chart-title">餐次分布</text>
+          <view class="chart-bars">
+            <view class="chart-bar">
+              <text class="bar-label">早餐</text>
+              <view class="bar-container">
+                <view class="bar-fill breakfast" style="width: {{(mealFrequency.mealTypeDistribution.breakfast / mealFrequency.totalOrders) * 100 || 0}}%"></view>
+              </view>
+              <text class="bar-value">{{((mealFrequency.mealTypeDistribution.breakfast / mealFrequency.totalOrders) * 100 || 0).toFixed(1)}}%</text>
+            </view>
+            <view class="chart-bar">
+              <text class="bar-label">午餐</text>
+              <view class="bar-container">
+                <view class="bar-fill lunch" style="width: {{(mealFrequency.mealTypeDistribution.lunch / mealFrequency.totalOrders) * 100 || 0}}%"></view>
+              </view>
+              <text class="bar-value">{{((mealFrequency.mealTypeDistribution.lunch / mealFrequency.totalOrders) * 100 || 0).toFixed(1)}}%</text>
+            </view>
+            <view class="chart-bar">
+              <text class="bar-label">晚餐</text>
+              <view class="bar-container">
+                <view class="bar-fill dinner" style="width: {{(mealFrequency.mealTypeDistribution.dinner / mealFrequency.totalOrders) * 100 || 0}}%"></view>
+              </view>
+              <text class="bar-value">{{((mealFrequency.mealTypeDistribution.dinner / mealFrequency.totalOrders) * 100 || 0).toFixed(1)}}%</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单趋势统计 -->
+    <view wx:if="{{currentTab === 'order_trends' && !loading}}" class="stats-section">
+      <view class="section-header">
+        <text class="section-title">订单趋势分析</text>
+        <button class="export-btn" size="mini" bindtap="exportData">导出数据</button>
+      </view>
+      
+      <view wx:if="{{!orderTrends.totalOrders}}" class="empty-data">
+        <text class="empty-text">暂无数据</text>
+      </view>
+      
+      <view wx:else class="order-trends">
+        <view class="trends-overview">
+          <view class="trend-card">
+            <text class="trend-value">{{orderTrends.totalOrders}}</text>
+            <text class="trend-label">总订单</text>
+          </view>
+          <view class="trend-card">
+            <text class="trend-value">{{orderTrends.completionRate}}%</text>
+            <text class="trend-label">完成率</text>
+          </view>
+          <view class="trend-card">
+            <text class="trend-value">{{orderTrends.statusDistribution.completed}}</text>
+            <text class="trend-label">已完成</text>
+          </view>
+          <view class="trend-card">
+            <text class="trend-value">{{orderTrends.statusDistribution.pending}}</text>
+            <text class="trend-label">待处理</text>
+          </view>
+        </view>
+        
+        <view class="status-distribution">
+          <text class="distribution-title">订单状态分布</text>
+          <view class="status-bars">
+            <view class="status-bar pending">
+              <text>待处理</text>
+              <view class="status-bar-container">
+                <view class="status-bar-fill" style="width: {{(orderTrends.statusDistribution.pending / orderTrends.totalOrders) * 100 || 0}}%"></view>
+              </view>
+              <text>{{orderTrends.statusDistribution.pending}}</text>
+            </view>
+            <view class="status-bar accepted">
+              <text>已接单</text>
+              <view class="status-bar-container">
+                <view class="status-bar-fill" style="width: {{(orderTrends.statusDistribution.accepted / orderTrends.totalOrders) * 100 || 0}}%"></view>
+              </view>
+              <text>{{orderTrends.statusDistribution.accepted}}</text>
+            </view>
+            <view class="status-bar completed">
+              <text>已完成</text>
+              <view class="status-bar-container">
+                <view class="status-bar-fill" style="width: {{(orderTrends.statusDistribution.completed / orderTrends.totalOrders) * 100 || 0}}%"></view>
+              </view>
+              <text>{{orderTrends.statusDistribution.completed}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

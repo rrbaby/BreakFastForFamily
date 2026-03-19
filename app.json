@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/identity-select/identity-select",
+    "pages/family-setup/family-setup",
+    "pages/family-select/family-select",
+    "pages/debug-members/debug-members",
+    "pages/join-family/join-family",
+    "pages/index/index",
+    "pages/menu/menu",
+    "pages/order/order",
+    "pages/order-create/order-create",
+    "pages/order-detail/order-detail",
+    "pages/chef-config/chef-config",
+    "pages/admin/admin",
+    "pages/admin/menu-manage/menu-manage",
+    "pages/admin/menu-edit/menu-edit",
+    "pages/admin/order-manage/order-manage",
+    "pages/admin/member-manage/member-manage",
+    "pages/admin/permission-set/permission-set",
+    "pages/admin/invite-list/invite-list",
+    "pages/admin/statistics/statistics",
+    "pages/admin/notifications/notifications"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF9800",
+    "navigationBarTitleText": "家庭早餐",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF9800",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "点餐"
+      },
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "菜单"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/admin/admin",
+        "text": "管理"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

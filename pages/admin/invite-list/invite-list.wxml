@@ -1,0 +1,44 @@
+<!--pages/admin/invite-list/invite-list.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">📋 加入申请</text>
+    <text class="subtitle">共 {{applications.length}} 条申请</text>
+  </view>
+
+  <view class="application-list" wx:if="{{applications.length > 0}}">
+    <view class="application-item" wx:for="{{applications}}" wx:key="_id">
+      <view class="app-left">
+        <view class="app-avatar">
+          <image wx:if="{{item.applicantAvatar}}" src="{{item.applicantAvatar}}" mode="aspectFill"></image>
+          <text wx:else class="default-avatar">{{item.applicantNickname ? item.applicantNickname.substring(0,1) : '申'}}</text>
+        </view>
+        <view class="app-info">
+          <text class="app-name">{{item.applicantNickname || '未知用户'}}</text>
+          <text class="app-time">{{item.applyTimeStr}}</text>
+          <text class="app-reason" wx:if="{{item.applyReason}}">备注：{{item.applyReason}}</text>
+        </view>
+      </view>
+
+      <view class="app-actions" wx:if="{{item.status === 'pending'}}">
+        <button class="btn-reject" bindtap="onReject" data-index="{{index}}">拒绝</button>
+        <button class="btn-approve" bindtap="onApprove" data-index="{{index}}">通过</button>
+      </view>
+
+      <view class="app-status" wx:else>
+        <text class="status-text {{item.status === 'approved' ? 'approved' : 'rejected'}}">
+          {{item.status === 'approved' ? '✅ 已通过' : '❌ 已拒绝'}}
+        </text>
+        <text class="process-time" wx:if="{{item.processTimeStr}}">处理时间：{{item.processTimeStr}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-text">暂无申请</text>
+    <text class="empty-hint">家庭成员申请加入后会显示在此处</text>
+  </view>
+
+  <view class="tip-section">
+    <text class="tip-text">💡 提示：通过申请后，成员将收到通知并自动加入家庭</text>
+  </view>
+</view>

@@ -1,0 +1,169 @@
+/* pages/admin/invite-list/invite-list.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.header {
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.application-list {
+  margin-bottom: 20rpx;
+}
+
+.application-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.app-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.app-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #FF9800;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.default-avatar {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.app-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.app-time {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 6rpx;
+}
+
+.app-reason {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 4rpx;
+}
+
+.app-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.btn-approve,
+.btn-reject {
+  padding: 12rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  line-height: 1.4;
+}
+
+.btn-approve {
+  background-color: #52c41a;
+  color: #fff;
+}
+
+.btn-reject {
+  background-color: #ff4d4f;
+  color: #fff;
+}
+
+.app-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.status-text {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.status-text.approved {
+  color: #52c41a;
+}
+
+.status-text.rejected {
+  color: #ff4d4f;
+}
+
+.process-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 32rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #ccc;
+}
+
+.tip-section {
+  text-align: center;
+  padding: 20rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #999;
+}

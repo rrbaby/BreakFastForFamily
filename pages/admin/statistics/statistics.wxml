@@ -1,0 +1,109 @@
+<!--pages/admin/statistics/statistics.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">{{filterOpenId ? '用户点餐统计' : '📈 数据统计'}}</text>
+    <text class="subtitle" wx:if="{{!filterOpenId}}">全平台数据概览</text>
+  </view>
+
+  <!-- 总览统计 -->
+  <view class="stats-card">
+    <view class="stats-title">📊 数据总览</view>
+    <view class="stats-grid">
+      <view class="stat-box">
+        <text class="stat-value">{{stats.totalCount}}</text>
+        <text class="stat-label">总份数</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-value">{{stats.totalOrders}}</text>
+        <text class="stat-label">总订单</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-value">{{stats.avgOrderCount}}</text>
+        <text class="stat-label">平均份数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日统计 -->
+  <view class="stats-card">
+    <view class="stats-title">📅 今日数据</view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.todayCount}}</text>
+        <text class="stat-label">今日份数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.todayOrders}}</text>
+        <text class="stat-label">今日订单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 本月统计 -->
+  <view class="stats-card">
+    <view class="stats-title">📆 本月数据</view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.monthCount}}</text>
+        <text class="stat-label">本月份数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.monthOrders}}</text>
+        <text class="stat-label">本月订单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门餐品 -->
+  <view class="stats-card" wx:if="{{popularItems.length > 0 && !filterOpenId}}">
+    <view class="stats-title">🔥 热门餐品 TOP 10</view>
+    <view class="popular-list">
+      <view class="popular-item" wx:for="{{popularItems}}" wx:key="name">
+        <text class="popular-rank">{{index + 1}}</text>
+        <text class="popular-name">{{item.name}}</text>
+        <text class="popular-count">{{item.count}} 份</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近订单 -->
+  <view class="stats-card" wx:if="{{recentOrders.length > 0}}">
+    <view class="stats-title">📦 最近订单</view>
+    <view class="order-list">
+      <view class="order-item" wx:for="{{recentOrders}}" wx:key="_id">
+        <view class="order-info">
+          <text class="order-time">{{item.orderTimeStr}}</text>
+          <text class="order-count">{{item.totalCount}} 份</text>
+        </view>
+        <view class="order-items">
+          <text class="order-item-text" wx:for="{{item.items}}" wx:key="_id" wx:for-item="itemItem">
+            {{itemItem.name}} x{{itemItem.quantity}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户统计（单用户视图） -->
+  <view class="stats-card" wx:if="{{userStats && filterOpenId}}">
+    <view class="stats-title">👤 用户统计</view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{userStats.orderCount}}</text>
+        <text class="stat-label">订单数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{userStats.totalCount}}</text>
+        <text class="stat-label">总份数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{userStats.avgCount.toFixed(1)}}</text>
+        <text class="stat-label">平均份数</text>
+      </view>
+    </view>
+  </view>
+</view>

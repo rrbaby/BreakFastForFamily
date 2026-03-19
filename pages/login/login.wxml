@@ -1,0 +1,106 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <!-- 欢迎页面 -->
+  <view class="welcome-section">
+    <image class="logo" src="/images/default-avatar.png" />
+    <text class="welcome-title">欢迎使用家庭点餐助手</text>
+    <text class="welcome-subtitle">让家庭点餐更简单、更温馨</text>
+  </view>
+
+  <!-- 微信授权登录 -->
+  <view class="auth-section">
+    <view class="auth-tip">
+      <text>为了更好的服务体验，请设置您的信息：</text>
+    </view>
+
+    <!-- 统一授权按钮 -->
+    <button
+      class="unified-auth-button"
+      open-type="chooseAvatar"
+      bindchooseavatar="onChooseAvatar"
+    >
+      <image
+        class="auth-avatar"
+        src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"
+        mode="aspectFill"
+      />
+      <view class="auth-info">
+        <text class="auth-text">选择头像</text>
+        <text class="auth-hint">点击上传您的头像</text>
+      </view>
+    </button>
+
+    <!-- 昵称输入 -->
+    <view class="nickname-section">
+      <!-- 未输入昵称时显示微信昵称输入框 -->
+      <block wx:if="{{!hasInputNickname}}">
+        <view class="nickname-input-wrapper">
+          <input
+            class="nickname-input-native"
+            type="nickname"
+            placeholder="请输入或选择您的昵称"
+            value="{{userInfo.nickName}}"
+            bindinput="onNicknameInput"
+            bindblur="onNicknameBlur"
+            maxlength="20"
+          />
+          <text class="nickname-count">{{userInfo.nickName.length}}/20</text>
+        </view>
+      </block>
+      <!-- 已输入昵称时显示输入框 -->
+      <block wx:else>
+        <t-input
+          class="nickname-input"
+          placeholder="请输入您的昵称（2-20个字符）"
+          value="{{userInfo.nickName}}"
+          bind:change="onNicknameInput"
+          maxlength="{{20}}"
+          tips="{{userInfo.nickName.length + '/20'}}"
+          borderless="{{true}}"
+        />
+      </block>
+    </view>
+
+    <!-- 确认按钮 -->
+    <t-button
+      class="auth-button"
+      theme="primary"
+      size="large"
+      bind:tap="onConfirmLogin"
+      loading="{{uploadingAvatar}}"
+      disabled="{{uploadingAvatar}}"
+      block
+    >
+      {{uploadingAvatar ? '登录中...' : '确认登录'}}
+    </t-button>
+
+    <!-- 跳过授权 -->
+    <view class="skip-section">
+      <text class="skip-text" bind:tap="skipAuth">跳过，使用默认信息</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>登录中...</text>
+  </view>
+
+  <!-- 功能介绍 -->
+  <view class="feature-section">
+    <view class="feature-item">
+      <text class="feature-icon">👨‍👩‍👧‍👦</text>
+      <text class="feature-title">家庭管理</text>
+      <text class="feature-desc">创建或加入家庭，管理家庭成员</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-icon">🍽️</text>
+      <text class="feature-title">智能点餐</text>
+      <text class="feature-desc">轻松点餐，自动通知主厨</text>
+    </view>
+    <view class="feature-item">
+      <text class="feature-icon">📊</text>
+      <text class="feature-title">数据统计</text>
+      <text class="feature-desc">查看家庭点餐习惯和偏好</text>
+    </view>
+  </view>
+</view>

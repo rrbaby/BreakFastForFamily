@@ -1,0 +1,7 @@
+{
+  "name": "sendNotification",
+  "version": "1.0.0",
+  "description": "发送微信消息通知",
+  "main": "index.js",
+  "dependencies": {}
+}

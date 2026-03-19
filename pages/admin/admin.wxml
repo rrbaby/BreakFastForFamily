@@ -1,0 +1,96 @@
+<!--pages/admin/admin.wxml-->
+<view class="container">
+  <view class="card header">
+    <text class="title">⚙️ 管理后台</text>
+    <text class="subtitle">家庭早餐管理系统</text>
+  </view>
+
+  <view class="admin-content" wx:if="{{isAdmin}}">
+    <view class="stats-card card">
+      <text class="stats-title">📊 今日数据</text>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{stats.todayOrders}}</text>
+          <text class="stat-label">今日订单</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.totalOrders}}</text>
+          <text class="stat-label">总订单</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.totalUsers}}</text>
+          <text class="stat-label">用户数</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="function-list">
+      <!-- 菜单管理权限：menu -->
+      <view class="function-item card" wx:if="{{permissions.menu}}" bindtap="goToMenuManage">
+        <text class="function-icon">📋</text>
+        <view class="function-info">
+          <text class="function-name">菜单管理</text>
+          <text class="function-desc">添加、编辑、删除餐品</text>
+        </view>
+        <text class="function-arrow">›</text>
+      </view>
+
+      <!-- 订单管理权限：order_manage -->
+      <view class="function-item card" wx:if="{{permissions.order_manage}}" bindtap="goToOrderManage">
+        <text class="function-icon">📦</text>
+        <view class="function-info">
+          <text class="function-name">订单管理</text>
+          <text class="function-desc">查看所有订单、更新状态</text>
+        </view>
+        <text class="function-arrow">›</text>
+      </view>
+
+      <!-- 成员管理权限：member_manage -->
+      <view class="function-item card" wx:if="{{permissions.member_manage}}" bindtap="goToMemberManage">
+        <text class="function-icon">👨‍👩‍👧‍👦</text>
+        <view class="function-info">
+          <text class="function-name">家庭成员</text>
+          <text class="function-desc">查看和管理家庭成员</text>
+        </view>
+        <text class="function-arrow">›</text>
+      </view>
+
+      <!-- 数据统计权限：statistics -->
+      <view class="function-item card" wx:if="{{permissions.statistics}}" bindtap="goToStatistics">
+        <text class="function-icon">📈</text>
+        <view class="function-info">
+          <text class="function-name">数据统计</text>
+          <text class="function-desc">份数统计、热门餐品</text>
+        </view>
+        <text class="function-arrow">›</text>
+      </view>
+
+      <!-- 订单通知权限：order_manage -->
+      <view class="function-item card" wx:if="{{permissions.order_manage}}" bindtap="goToNotifications">
+        <text class="function-icon">🔔</text>
+        <view class="function-info">
+          <text class="function-name">订单通知</text>
+          <text class="function-desc">查看所有订单通知</text>
+        </view>
+        <text class="function-arrow">›</text>
+      </view>
+
+      <!-- 家庭管理权限：member_manage -->
+      <view class="function-item card" wx:if="{{permissions.member_manage}}" bindtap="goToFamilyManage">
+        <text class="function-icon">⚙️</text>
+        <view class="function-info">
+          <text class="function-name">家庭管理</text>
+          <text class="function-desc">管理成员、解散家庭</text>
+        </view>
+        <text class="function-arrow">›</text>
+      </view>
+
+      <!-- 系统配置功能已隐藏 - 微信消息模板已内置在代码中 -->
+    </view>
+  </view>
+
+  <view class="no-permission" wx:else>
+    <text class="no-permission-text">暂无权限</text>
+    <text class="no-permission-hint">请联系管理员添加权限</text>
+  </view>
+</view>

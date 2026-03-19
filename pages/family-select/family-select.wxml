@@ -1,0 +1,36 @@
+<!--pages/family-select/family-select.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">选择家庭</text>
+    <text class="subtitle">请选择你要操作的家庭</text>
+  </view>
+
+  <!-- 家庭列表 -->
+  <view class="family-list">
+    <view
+      class="family-item {{item.familyId === currentFamilyId ? 'active' : ''}}"
+      wx:for="{{families}}"
+      wx:key="familyId"
+      bindtap="selectFamily"
+      data-family-id="{{item.familyId}}"
+    >
+      <view class="family-icon">
+        <text class="icon">🏠</text>
+      </view>
+      <view class="family-info">
+        <text class="family-name">{{item.familyName}}</text>
+        <text class="family-role">{{item.role === 'super_admin' ? '管理员' : '成员'}}</text>
+      </view>
+      <view class="family-check" wx:if="{{item.familyId === currentFamilyId}}">
+        <text class="check-icon">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 创建新家庭按钮 -->
+  <view class="action-bar">
+    <button class="btn-create" bindtap="createNewFamily">
+      <text>创建新家庭</text>
+    </button>
+  </view>
+</view>

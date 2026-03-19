@@ -1,0 +1,113 @@
+<!--pages/family-setup/family-setup.wxml-->
+<view class="container">
+  <!-- 步骤1: 选择方式 -->
+  <view wx:if="{{currentStep === 1}}" class="step-container">
+    <view class="header">
+      <text class="title">欢迎加入家庭</text>
+      <text class="subtitle">请选择您要加入家庭的方式</text>
+    </view>
+
+    <view class="option-section">
+      <view class="option-card" bindtap="chooseCreateFamily">
+        <view class="option-icon">🏠</view>
+        <text class="option-title">创建新家庭</text>
+        <text class="option-desc">您是家庭创建者，将拥有超级管理员权限</text>
+        <view class="option-arrow">→</view>
+      </view>
+
+      <view class="option-card" bindtap="chooseJoinFamily">
+        <view class="option-icon">👨‍👩‍👧‍👦</view>
+        <text class="option-title">加入现有家庭</text>
+        <text class="option-desc">通过邀请码加入其他成员创建的家庭</text>
+        <view class="option-arrow">→</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 步骤2: 创建家庭 -->
+  <view wx:if="{{currentStep === 2}}" class="step-container">
+    <view class="header">
+      <text class="title">创建新家庭</text>
+      <text class="subtitle">为您的家庭起一个温馨的名字</text>
+    </view>
+
+    <view class="form-section">
+      <view class="input-group">
+        <text class="input-label">家庭名称</text>
+        <input 
+          class="input" 
+          placeholder="例如：幸福之家、温馨小窝"
+          value="{{familyName}}"
+          bindinput="onFamilyNameInput"
+          maxlength="20"
+        />
+        <text class="input-tip">{{familyName.length}}/20</text>
+      </view>
+
+      <view class="tip-section">
+        <text class="tip-title">💡 创建家庭后您将获得：</text>
+        <text class="tip-item">• 超级管理员权限</text>
+        <text class="tip-item">• 管理菜单和订单的权限</text>
+        <text class="tip-item">• 邀请其他成员的权限</text>
+      </view>
+
+      <button 
+        class="btn-primary {{familyName ? 'active' : 'disabled'}}" 
+        bindtap="createFamily"
+        disabled="{{!familyName || loading}}"
+      >
+        {{loading ? '创建中...' : '创建家庭'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 步骤3: 加入家庭 -->
+  <view wx:if="{{currentStep === 3}}" class="step-container">
+    <view class="header">
+      <text class="title">加入家庭</text>
+      <text class="subtitle">请输入家庭邀请码</text>
+    </view>
+
+    <view class="form-section">
+      <view class="input-group">
+        <text class="input-label">邀请码</text>
+        <input 
+          class="input" 
+          placeholder="请输入8位邀请码"
+          value="{{inviteCode}}"
+          bindinput="onInviteCodeInput"
+          maxlength="8"
+        />
+      </view>
+
+      <view class="tip-section">
+        <text class="tip-title">💡 如何获取邀请码？</text>
+        <text class="tip-item">• 向家庭创建者索要邀请码</text>
+        <text class="tip-item">• 邀请码通常为8位字母数字组合</text>
+      </view>
+
+      <button 
+        class="btn-primary {{inviteCode ? 'active' : 'disabled'}}" 
+        bindtap="joinFamily"
+        disabled="{{!inviteCode || loading}}"
+      >
+        {{loading ? '加入中...' : '加入家庭'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="back-button">
+    <button class="btn-secondary" bindtap="goBack">
+      {{currentStep === 1 ? '返回' : '上一步'}}
+    </button>
+  </view>
+
+  <!-- 解散家庭按钮（仅超级管理员可见） -->
+  <view wx:if="{{userInfo && familyInfo && familyInfo.isSuperAdmin}}" class="disband-section">
+    <button class="btn-danger" bindtap="disbandFamily">
+      解散家庭
+    </button>
+    <text class="disband-tip">⚠️ 解散家庭将删除所有数据，不可恢复</text>
+  </view>
+</view>

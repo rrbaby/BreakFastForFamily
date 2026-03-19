@@ -1,0 +1,45 @@
+<!--pages/identity-select/identity-select.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="title">{{mode === 'create' ? '选择您的身份' : '设置家庭身份'}}</text>
+    <text class="subtitle">{{mode === 'create' ? '请选择您在家庭中的角色' : '请选择您在家庭中的身份角色'}}</text>
+    <text class="family-hint" wx:if="{{mode === 'join' && pendingFamilyName}}">
+      加入家庭：{{pendingFamilyName}}
+    </text>
+  </view>
+
+  <!-- 身份选择区域 -->
+  <view class="identity-section">
+    <view class="identity-grid">
+      <view 
+        wx:for="{{identityList}}" 
+        wx:key="id"
+        class="identity-item {{selectedIdentity && selectedIdentity.id === item.id ? 'selected' : ''}}"
+        bindtap="selectIdentity"
+        data-id="{{item.id}}"
+      >
+        <view class="identity-icon">{{item.name.charAt(0)}}</view>
+        <text class="identity-name">{{item.name}}</text>
+        <text class="identity-desc">{{item.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 按钮区域 -->
+  <view class="button-section">
+    <button
+      class="btn-primary {{selectedIdentity ? 'active' : 'disabled'}}"
+      bindtap="continueToNext"
+      disabled="{{!selectedIdentity}}"
+    >
+      {{mode === 'create' ? '继续' : '完成加入'}}
+    </button>
+    <button class="btn-secondary" bindtap="backToLogin">返回</button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

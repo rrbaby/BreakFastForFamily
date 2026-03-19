@@ -1,0 +1,568 @@
+/* 统计页面样式 */
+.stats-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 无权限样式 */
+.no-permission {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+}
+
+.no-permission-content {
+  text-align: center;
+}
+
+.no-permission-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 32rpx;
+}
+
+.no-permission-text {
+  display: block;
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.no-permission-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 统计内容样式 */
+.stats-content {
+  padding: 32rpx;
+}
+
+/* 日期选择器样式 */
+.date-range-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.date-item {
+  flex: 1;
+}
+
+.date-label {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.date-picker {
+  padding: 16rpx 24rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+  background: #fafafa;
+}
+
+.date-separator {
+  margin: 0 32rpx;
+  color: #666;
+  font-size: 28rpx;
+}
+
+/* 标签切换样式 */
+.tab-container {
+  display: flex;
+  background: white;
+  border-radius: 16rpx;
+  margin-bottom: 32rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.tab-item {
+  flex: 1;
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  border-bottom: 4rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  color: #07c160;
+  border-bottom-color: #07c160;
+  font-weight: bold;
+}
+
+/* 加载状态样式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top: 4rpx solid #07c160;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 32rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 统计区块样式 */
+.stats-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.export-btn {
+  background: #07c160;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 16rpx 24rpx;
+  font-size: 24rpx;
+}
+
+/* 空数据样式 */
+.empty-data {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 热门菜品样式 */
+.dishes-list {
+  space: 24rpx;
+}
+
+.dish-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.dish-item:last-child {
+  border-bottom: none;
+}
+
+.dish-rank {
+  width: 80rpx;
+  text-align: center;
+}
+
+.rank-number {
+  display: inline-block;
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  background: #f0f0f0;
+  border-radius: 50%;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.dish-item:nth-child(1) .rank-number {
+  background: #ffd700;
+  color: white;
+}
+
+.dish-item:nth-child(2) .rank-number {
+  background: #c0c0c0;
+  color: white;
+}
+
+.dish-item:nth-child(3) .rank-number {
+  background: #cd7f32;
+  color: white;
+}
+
+.dish-info {
+  flex: 1;
+  margin: 0 24rpx;
+}
+
+.dish-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.dish-stats {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.dish-popularity {
+  width: 120rpx;
+}
+
+.popularity-bar {
+  width: 100%;
+  height: 16rpx;
+  background: #f0f0f0;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.popularity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #07c160, #05a84c);
+  border-radius: 8rpx;
+  transition: width 0.5s ease;
+}
+
+/* 个人喜好样式 */
+.member-preferences {
+  space: 32rpx;
+}
+
+.member-item {
+  background: #fafafa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.member-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.member-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.member-identity {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.member-orders {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.favorite-dishes {
+  margin-bottom: 24rpx;
+}
+
+.favorite-title {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.favorite-dish {
+  display: inline-block;
+  background: white;
+  border-radius: 20rpx;
+  padding: 12rpx 24rpx;
+  margin-right: 16rpx;
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+}
+
+.dish-name {
+  color: #333;
+  margin-right: 8rpx;
+}
+
+.dish-count {
+  color: #999;
+}
+
+.meal-distribution {
+  space: 16rpx;
+}
+
+.distribution-title {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.distribution-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.distribution-item text:first-child {
+  width: 80rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.distribution-bar {
+  flex: 1;
+  height: 16rpx;
+  background: #f0f0f0;
+  border-radius: 8rpx;
+  margin: 0 16rpx;
+  overflow: hidden;
+}
+
+.distribution-fill {
+  height: 100%;
+  background: #07c160;
+  border-radius: 8rpx;
+  transition: width 0.5s ease;
+}
+
+.distribution-count {
+  width: 60rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 点餐频次样式 */
+.overview-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.overview-card {
+  background: linear-gradient(135deg, #07c160, #05a84c);
+  border-radius: 12rpx;
+  padding: 32rpx 24rpx;
+  text-align: center;
+  color: white;
+}
+
+.card-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.card-label {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.distribution-chart {
+  space: 24rpx;
+}
+
+.chart-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.chart-bars {
+  space: 20rpx;
+}
+
+.chart-bar {
+  display: flex;
+  align-items: center;
+}
+
+.bar-label {
+  width: 80rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.bar-container {
+  flex: 1;
+  height: 24rpx;
+  background: #f0f0f0;
+  border-radius: 12rpx;
+  margin: 0 16rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 12rpx;
+  transition: width 0.5s ease;
+}
+
+.bar-fill.breakfast {
+  background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+}
+
+.bar-fill.lunch {
+  background: linear-gradient(90deg, #4ecdc4, #6de0d8);
+}
+
+.bar-fill.dinner {
+  background: linear-gradient(90deg, #45b7d1, #67c9e0);
+}
+
+.bar-value {
+  width: 80rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 订单趋势样式 */
+.trends-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.trend-card {
+  background: white;
+  border: 2rpx solid #f0f0f0;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  text-align: center;
+}
+
+.trend-value {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #07c160;
+  margin-bottom: 8rpx;
+}
+
+.trend-label {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.status-distribution {
+  space: 24rpx;
+}
+
+.distribution-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.status-bars {
+  space: 20rpx;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-bar text:first-child {
+  width: 120rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.status-bar-container {
+  flex: 1;
+  height: 20rpx;
+  background: #f0f0f0;
+  border-radius: 10rpx;
+  margin: 0 16rpx;
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  border-radius: 10rpx;
+  transition: width 0.5s ease;
+}
+
+.status-bar.pending .status-bar-fill {
+  background: #ff6b6b;
+}
+
+.status-bar.accepted .status-bar-fill {
+  background: #4ecdc4;
+}
+
+.status-bar.completed .status-bar-fill {
+  background: #07c160;
+}
+
+.status-bar text:last-child {
+  width: 60rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #666;
+}

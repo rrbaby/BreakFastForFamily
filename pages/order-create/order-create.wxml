@@ -1,0 +1,125 @@
+<!--pages/order-create/order-create.wxml-->
+<view class="container">
+  <!-- 顶部用户信息 -->
+  <view class="card header">
+    <view class="header-left">
+      <view class="user-avatar" wx:if="{{userInfo && userInfo.avatar}}">
+        <image src="{{userInfo.avatar}}" mode="aspectFill" />
+      </view>
+      <view class="user-avatar placeholder" wx:else>
+        <text>👤</text>
+      </view>
+      <view class="header-center">
+        <text class="user-nickname">{{userInfo && userInfo.nickname ? userInfo.nickname : '你好'}}</text>
+        <text class="welcome-text">{{familyInfo && familyInfo.familyName ? '欢迎回到' + familyInfo.familyName : '欢迎回到我的家庭'}}</text>
+      </view>
+    </view>
+    <view class="header-right">
+      <text class="switch-text" bindtap="switchFamily">切换</text>
+    </view>
+  </view>
+
+  <!-- 餐次选择区 -->
+  <view class="meal-types-section">
+    <view class="meal-type-tabs">
+      <block wx:for="{{mealTypes}}" wx:key="value">
+        <view class="meal-type-tab {{mealType === item.value ? 'active' : ''}}"
+              bindtap="selectMealType"
+              data-meal-type="{{item.value}}">
+          <text>{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 家庭成员列表 -->
+  <view class="members-section" wx:if="{{familyMembers.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">👨‍👩‍👧‍👦 家庭成员</text>
+    </view>
+    <view class="members-list">
+      <block wx:for="{{familyMembers}}" wx:key="_id">
+        <view class="member-card card" bindtap="selectMember" data-index="{{index}}" data-member="{{item}}">
+          <view class="member-avatar" wx:if="{{item.avatar}}">
+            <image src="{{item.avatar}}" mode="aspectFill" />
+          </view>
+          <view class="member-avatar placeholder" wx:else>
+            <text>👤</text>
+          </view>
+          <view class="member-info">
+            <text class="member-name">{{item.nickname}}</text>
+            <text class="member-role">{{item.identity || '成员'}}</text>
+          </view>
+          <view class="member-selected-icon" wx:if="{{selectedMember && selectedMember._id === item._id}}">
+            <text>✓</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:else>
+    <text>暂无家庭成员</text>
+    <text class="hint">请先邀请成员加入家庭</text>
+  </view>
+
+  <!-- 选中的成员信息 -->
+  <view class="selected-info" wx:if="{{selectedMember}}">
+    <text class="selected-text">已选择：{{selectedMember.nickname}}</text>
+  </view>
+
+  <!-- 菜品选择区域 -->
+  <view class="menu-section" wx:if="{{menuItems.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">📋 选择菜品</text>
+    </view>
+    <view class="menu-items">
+      <block wx:for="{{menuItems}}" wx:key="_id">
+        <view class="menu-item card" bindtap="toggleMenuItem" data-id="{{item._id}}">
+          <view class="item-left">
+            <view class="item-image" wx:if="{{item.imageUrl}}">
+              <image src="{{item.imageUrl}}" mode="aspectFill" />
+            </view>
+            <view class="item-image placeholder" wx:else>
+              <text>🍳</text>
+            </view>
+            <view class="item-info">
+              <text class="item-name">{{item.name}}</text>
+              <text class="item-desc">{{item.description}}</text>
+              <text class="item-price">¥{{item.priceDisplay}}</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <view class="item-check" wx:if="{{item.selected}}">
+              <text>✓</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:else>
+    <text>暂无菜品</text>
+    <text class="hint">请联系管理员添加菜品</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{selectedMember && selectedItems.length > 0}}">
+    <view class="bar-left">
+      <text class="selected-count">已选 {{selectedItems.length}} 份</text>
+      <text class="total-price">总计：¥{{totalPrice}}</text>
+    </view>
+    <button class="btn-submit" bindtap="submitOrder" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '提交订单'}}
+    </button>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip" wx:if="{{!selectedMember}}">
+    <text>请先选择要为哪位成员点餐</text>
+  </view>
+  <view class="tip" wx:elif="{{selectedItems.length === 0}}">
+    <text>请选择至少一道菜品</text>
+  </view>
+</view>

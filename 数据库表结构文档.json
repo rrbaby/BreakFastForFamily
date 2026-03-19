@@ -1,0 +1,268 @@
+{
+  "database_name": "BreakFastForFamily",
+  "environment_id": "cloud1-1g9qkzur6dbff10a",
+  "collections": [
+    {
+      "collection_name": "users",
+      "description": "用户信息表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "openId": "微信用户唯一标识",
+        "unionId": "微信开放平台统一标识",
+        "nickName": "用户昵称",
+        "avatarUrl": "用户头像URL",
+        "phoneNumber": "手机号码",
+        "createTime": "创建时间",
+        "updateTime": "更新时间"
+      },
+      "indexes": ["openId"],
+      "sample_data": {
+        "openId": "test_user_123456",
+        "unionId": "",
+        "nickName": "测试用户",
+        "avatarUrl": "",
+        "phoneNumber": "",
+        "createTime": "2025-03-12T00:00:00.000Z",
+        "updateTime": "2025-03-12T00:00:00.000Z"
+      }
+    },
+    {
+      "collection_name": "families",
+      "description": "家庭信息表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "name": "家庭名称",
+        "description": "家庭描述",
+        "creatorId": "创建者用户ID",
+        "createTime": "创建时间",
+        "updateTime": "更新时间"
+      },
+      "indexes": ["creatorId"],
+      "sample_data": {
+        "name": "测试家庭",
+        "description": "测试家庭描述",
+        "creatorId": "test_user_123456",
+        "createTime": "2025-03-12T00:00:00.000Z",
+        "updateTime": "2025-03-12T00:00:00.000Z"
+      }
+    },
+    {
+      "collection_name": "family_members",
+      "description": "家庭成员关系表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "familyId": "家庭ID",
+        "userId": "用户ID",
+        "role": "角色（super_admin/admin/member）",
+        "identity": "身份标识（父亲/母亲/儿子等）",
+        "permissions": "权限列表",
+        "joinTime": "加入时间",
+        "status": "状态（active/inactive）"
+      },
+      "indexes": ["familyId", "userId"],
+      "sample_data": {
+        "familyId": "test_family_123456",
+        "userId": "test_user_123456",
+        "role": "super_admin",
+        "identity": "父亲",
+        "permissions": ["点餐权限", "菜单管理", "订单管理", "成员管理", "数据统计"],
+        "joinTime": "2025-03-12T00:00:00.000Z",
+        "status": "active"
+      }
+    },
+    {
+      "collection_name": "identity_config",
+      "description": "身份配置表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "name": "身份名称",
+        "icon": "图标标识",
+        "sort": "排序",
+        "status": "状态（active/inactive）",
+        "createTime": "创建时间"
+      },
+      "indexes": ["sort"],
+      "sample_data": [
+        {
+          "name": "父亲",
+          "icon": "👨",
+          "sort": 1,
+          "status": "active",
+          "createTime": "2025-03-12T00:00:00.000Z"
+        },
+        {
+          "name": "母亲", 
+          "icon": "👩",
+          "sort": 2,
+          "status": "active",
+          "createTime": "2025-03-12T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "collection_name": "chef_config",
+      "description": "厨师配置表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "familyId": "家庭ID",
+        "mealType": "餐次类型（breakfast/lunch/dinner）",
+        "chefMemberId": "厨师成员ID",
+        "createTime": "创建时间",
+        "updateTime": "更新时间"
+      },
+      "indexes": ["familyId", "mealType"],
+      "sample_data": {
+        "familyId": "test_family_123456",
+        "mealType": "breakfast",
+        "chefMemberId": "test_member_123456",
+        "createTime": "2025-03-12T00:00:00.000Z",
+        "updateTime": "2025-03-12T00:00:00.000Z"
+      }
+    },
+    {
+      "collection_name": "menus",
+      "description": "菜单表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "familyId": "家庭ID",
+        "name": "菜品名称",
+        "price": "价格（分）",
+        "imageUrl": "菜品图片URL",
+        "description": "菜品描述",
+        "category": "分类",
+        "status": "状态（active/inactive）",
+        "createTime": "创建时间",
+        "updateTime": "更新时间"
+      },
+      "indexes": ["familyId", "category"],
+      "sample_data": {
+        "familyId": "test_family_123456",
+        "name": "测试菜品",
+        "price": 1000,
+        "imageUrl": "",
+        "description": "测试菜品描述",
+        "category": "早餐",
+        "status": "active",
+        "createTime": "2025-03-12T00:00:00.000Z",
+        "updateTime": "2025-03-12T00:00:00.000Z"
+      }
+    },
+    {
+      "collection_name": "orders",
+      "description": "订单表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "familyId": "家庭ID",
+        "userId": "用户ID",
+        "mealType": "餐次类型（breakfast/lunch/dinner）",
+        "orderDate": "订单日期",
+        "totalAmount": "总金额（分）",
+        "remark": "备注",
+        "status": "状态（pending/accepted/completed/cancelled）",
+        "createTime": "创建时间",
+        "updateTime": "更新时间"
+      },
+      "indexes": ["familyId", "userId", "orderDate", "status"],
+      "sample_data": {
+        "familyId": "test_family_123456",
+        "userId": "test_user_123456",
+        "mealType": "breakfast",
+        "orderDate": "2025-03-12T00:00:00.000Z",
+        "totalAmount": 1000,
+        "remark": "测试订单",
+        "status": "pending",
+        "createTime": "2025-03-12T00:00:00.000Z",
+        "updateTime": "2025-03-12T00:00:00.000Z"
+      }
+    },
+    {
+      "collection_name": "order_items",
+      "description": "订单项表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "orderId": "订单ID",
+        "menuId": "菜品ID",
+        "quantity": "数量",
+        "unitPrice": "单价（分）",
+        "totalPrice": "总价（分）",
+        "remark": "备注"
+      },
+      "indexes": ["orderId", "menuId"],
+      "sample_data": {
+        "orderId": "test_order_123456",
+        "menuId": "test_menu_123456",
+        "quantity": 1,
+        "unitPrice": 1000,
+        "totalPrice": 1000,
+        "remark": "测试订单项"
+      }
+    },
+    {
+      "collection_name": "notifications",
+      "description": "通知表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "familyId": "家庭ID",
+        "userId": "用户ID",
+        "type": "通知类型（order_created/order_accepted/order_completed）",
+        "title": "标题",
+        "content": "内容",
+        "orderId": "关联订单ID",
+        "read": "是否已读",
+        "createTime": "创建时间"
+      },
+      "indexes": ["familyId", "userId", "type", "read"],
+      "sample_data": {
+        "familyId": "test_family_123456",
+        "userId": "test_user_123456",
+        "type": "order_created",
+        "title": "测试通知",
+        "content": "这是一个测试通知",
+        "orderId": "test_order_123456",
+        "read": false,
+        "createTime": "2025-03-12T00:00:00.000Z"
+      }
+    },
+    {
+      "collection_name": "config",
+      "description": "系统配置表",
+      "fields": {
+        "_id": "系统自动生成的唯一标识",
+        "key": "配置键",
+        "value": "配置值",
+        "description": "配置描述",
+        "createTime": "创建时间",
+        "updateTime": "更新时间"
+      },
+      "indexes": ["key"],
+      "sample_data": [
+        {
+          "key": "subscriptionTemplate",
+          "value": "",
+          "description": "微信订阅消息模板ID",
+          "createTime": "2025-03-12T00:00:00.000Z",
+          "updateTime": "2025-03-12T00:00:00.000Z"
+        },
+        {
+          "key": "adminOpenIds",
+          "value": "[]",
+          "description": "管理员openId列表",
+          "createTime": "2025-03-12T00:00:00.000Z",
+          "updateTime": "2025-03-12T00:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "manual_creation_instructions": {
+    "step1": "登录腾讯云云开发控制台",
+    "step2": "进入环境 cloud1-1g9qkzur6dbff10a",
+    "step3": "点击左侧菜单'数据库'",
+    "step4": "点击'新建集合'按钮",
+    "step5": "输入集合名称（如：users）",
+    "step6": "点击'确定'创建集合",
+    "step7": "重复步骤4-6创建所有集合",
+    "step8": "为每个集合添加索引（可选）"
+  },
+  "created_at": "2025-03-12T00:00:00.000Z",
+  "version": "1.0"
+}

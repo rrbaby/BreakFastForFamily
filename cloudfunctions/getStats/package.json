@@ -1,0 +1,7 @@
+{
+  "name": "getStats",
+  "version": "1.0.0",
+  "description": "获取数据统计",
+  "main": "index.js",
+  "dependencies": {}
+}

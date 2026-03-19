@@ -1,0 +1,82 @@
+<!--pages/admin/permission-set/permission-set.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">🔐 权限设置</text>
+    <text class="subtitle">为 {{member.nickname}} 设置权限</text>
+  </view>
+
+  <!-- 成员信息 -->
+  <view class="member-info card">
+    <view class="avatar-wrapper">
+      <image wx:if="{{member.avatar}}" src="{{member.avatar}}" mode="aspectFill"></image>
+      <text wx:else class="default-avatar">{{member.nickname ? member.nickname.substring(0,1) : '成'}}</text>
+    </view>
+    <view class="info-text">
+      <text class="nickname">{{member.nickname || '未设置昵称'}}</text>
+      <text class="identity">{{member.identity || '成员'}}</text>
+    </view>
+  </view>
+
+  <!-- 角色设置 -->
+  <view class="section">
+    <text class="section-title">角色设置</text>
+    <view class="role-selector">
+      <view
+        class="role-item {{member.role === 'member' ? 'active' : ''}}"
+        bindtap="onChangeRole"
+        data-role="member"
+      >
+        <text class="role-icon">👤</text>
+        <text class="role-name">普通成员</text>
+      </view>
+      <view
+        class="role-item {{member.role === 'admin' ? 'active' : ''}}"
+        bindtap="onChangeRole"
+        data-role="admin"
+      >
+        <text class="role-icon">👨‍💼</text>
+        <text class="role-name">管理员</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 权限列表 -->
+  <view class="section">
+    <text class="section-title">权限列表</text>
+    <view class="permission-list">
+      <block wx:for="{{permissionList}}" wx:key="key">
+        <view class="permission-item">
+          <view class="permission-left">
+            <text class="permission-icon">{{item.icon}}</text>
+            <view class="permission-info">
+              <text class="permission-name">{{item.name}}</text>
+              <text class="permission-desc">{{item.desc}}</text>
+            </view>
+          </view>
+          <switch
+            class="permission-switch"
+            checked="{{item.checked}}"
+            bindchange="onPermissionChange"
+            data-key="{{item.key}}"
+            disabled="{{member.role === 'super_admin' && item.key === 'member_manage'}}"
+          />
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tip-section">
+    <text class="tip-title">💡 权限说明</text>
+    <text class="tip-text">• 菜单管理：可添加、编辑、删除菜品</text>
+    <text class="tip-text">• 订单管理：可查看和处理订单</text>
+    <text class="tip-text">• 成员管理：可管理成员和设置权限</text>
+    <text class="tip-text">• 数据统计：可查看统计数据</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-buttons">
+    <button class="btn-cancel" bindtap="onCancel">取消</button>
+    <button class="btn-save" bindtap="onSave">保存</button>
+  </view>
+</view>

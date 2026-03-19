@@ -1,0 +1,115 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-info card" wx:if="{{userInfo}}">
+    <view class="user-avatar" wx:if="{{userInfo.avatar}}">
+      <image src="{{userInfo.avatar}}" mode="aspectFill" />
+    </view>
+    <view class="user-avatar placeholder" wx:else>
+      <text>👤</text>
+    </view>
+    <view class="user-details">
+      <text class="user-name">{{userInfo.nickname || '微信用户'}}</text>
+      <view class="family-section" bindtap="switchFamily">
+        <text class="family-name">{{familyInfo.familyName || '家庭'}}</text>
+        <text class="family-switch">切换</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日餐次 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">🍳 今日餐次</text>
+    </view>
+    <view class="meals-list">
+      <block wx:for="{{todayMeals}}" wx:key="mealType">
+        <view class="meal-item card" bindtap="selectMeal" data-meal-type="{{item.mealType}}">
+          <view class="meal-icon">{{item.mealType === 'breakfast' ? '🌅' : item.mealType === 'lunch' ? '☀️' : '🌙'}}</view>
+          <view class="meal-info">
+            <text class="meal-name">{{item.name}}</text>
+            <text class="meal-time">{{item.time}}</text>
+          </view>
+          <view class="meal-chef" wx:if="{{item.chefName}}">
+            <text class="chef-label">主厨：</text>
+            <text class="chef-name">{{item.chefName}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 家庭成员 -->
+  <view class="section" wx:if="{{familyMembers.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">👨‍👩‍👧‍👦 家庭成员</text>
+      <text class="section-action" bindtap="viewFamilyMembers" wx:if="{{familyMembers.length >= 6}}">查看全部</text>
+    </view>
+    <view class="members-list">
+      <block wx:for="{{familyMembers}}" wx:key="_id">
+        <view class="member-item">
+          <view class="member-avatar" wx:if="{{item.avatar}}">
+            <image src="{{item.avatar}}" mode="aspectFill" />
+          </view>
+          <view class="member-avatar placeholder" wx:else>
+            <text>👤</text>
+          </view>
+          <view class="member-info">
+            <text class="member-name">{{item.nickname || '未知成员'}}</text>
+            <text class="member-role">{{item.identity || '成员'}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="action-btn" bindtap="viewMenu">
+      <text class="action-icon">📋</text>
+      <text class="action-text">查看菜单</text>
+    </view>
+    <view class="action-btn" bindtap="viewOrders">
+      <text class="action-icon">📦</text>
+      <text class="action-text">我的订单</text>
+    </view>
+    <view class="action-btn" bindtap="viewChefConfig" wx:if="{{hasMenuManagePermission}}">
+      <text class="action-icon">👨‍🍳</text>
+      <text class="action-text">主厨配置</text>
+    </view>
+    <view class="action-btn" bindtap="viewFamilyMembers" wx:if="{{hasMemberManagePermission}}">
+      <text class="action-icon">👥</text>
+      <text class="action-text">成员管理</text>
+    </view>
+  </view>
+
+  <!-- 最近订单 -->
+  <view class="section" wx:if="{{recentOrders.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">📦 最近订单</text>
+    </view>
+    <view class="orders-list">
+      <block wx:for="{{recentOrders}}" wx:key="_id">
+        <view class="order-item card">
+          <view class="order-header">
+            <text class="order-meal">{{item.mealType === 'breakfast' ? '早餐' : item.mealType === 'lunch' ? '午餐' : '晚餐'}}</text>
+            <text class="order-time">{{item.createdAt}}</text>
+          </view>
+          <view class="order-content">
+            <text class="order-items">{{item.items}}</text>
+          </view>
+          <view class="order-footer">
+            <text class="order-status status-{{item.status}}">
+              {{item.statusText}}
+            </text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

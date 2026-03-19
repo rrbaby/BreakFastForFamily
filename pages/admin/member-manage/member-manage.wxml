@@ -1,0 +1,82 @@
+<!--pages/admin/member-manage/member-manage.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">👨‍👩‍👧‍👦 家庭成员</text>
+    <text class="subtitle">共 {{members.length}} 位成员</text>
+  </view>
+
+  <!-- 邀请成员按钮（仅管理员可见） -->
+  <view wx:if="{{permissions.member_manage}}" class="invite-section">
+    <button class="btn-primary" bindtap="onInviteMember">
+      📱 邀请家庭成员
+    </button>
+    <text class="invite-tip">点击邀请可将小程序分享给微信好友，好友可申请加入家庭</text>
+
+    <view class="invite-code-box" wx:if="{{familyInviteCode}}">
+      <text class="invite-code-label">家庭邀请码</text>
+      <view class="invite-code-display">
+        <text class="invite-code-text">{{familyInviteCode}}</text>
+        <view class="invite-code-actions">
+          <text class="code-action" bindtap="onCopyInviteCode">复制</text>
+          <text class="code-action-divider">|</text>
+          <text class="code-action" bindtap="onShareInviteCode">分享</text>
+        </view>
+      </view>
+      <text class="invite-code-hint">用户可以通过此8位数字邀请码加入家庭</text>
+    </view>
+  </view>
+
+  <view class="member-list" wx:if="{{members.length > 0}}">
+    <view class="member-item" wx:for="{{members}}" wx:key="_id">
+      <view class="member-avatar">
+        <image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill"></image>
+        <text wx:else class="default-avatar">{{item.nickname ? item.nickname.substring(0,1) : '成'}}</text>
+      </view>
+
+      <view class="member-info">
+        <text class="member-name">{{item.nickname || '未设置昵称'}}</text>
+        <text class="member-identity">{{item.identity || '成员'}}</text>
+        <view class="member-stats">
+          <text class="stat-item">角色：{{item.role === 'super_admin' ? '超级管理员' : item.role === 'admin' ? '管理员' : '成员'}}</text>
+          <text class="stat-item">订单 {{item.orderCount || 0}} 单</text>
+          <text class="stat-item">加入时间 {{item.joinTimeStr}}</text>
+        </view>
+      </view>
+
+      <view class="member-actions">
+        <view class="action-btn" bindtap="onDetail" data-index="{{index}}">
+          <text>详情</text>
+        </view>
+        <view class="action-btn" wx:if="{{permissions.member_manage}}" bindtap="onSetPermission" data-index="{{index}}">
+          <text>权限</text>
+        </view>
+        <view class="action-btn" wx:if="{{permissions.member_manage}}" bindtap="onEditNickname" data-index="{{index}}">
+          <text>改名</text>
+        </view>
+        <view class="action-btn danger" wx:if="{{permissions.member_manage && item.role !== 'super_admin'}}" bindtap="onRemove" data-index="{{index}}">
+          <text>移除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-text">暂无成员</text>
+    <text class="empty-hint">邀请成员加入家庭后显示在此处</text>
+  </view>
+
+  <!-- 查看申请按钮（仅管理员可见） -->
+  <view wx:if="{{permissions.member_manage}}" class="invite-section">
+    <button class="btn-secondary" bindtap="onViewApplications">
+      📋 查看加入申请 ({{pendingCount || 0}})
+    </button>
+  </view>
+
+  <!-- 解散家庭按钮（仅超级管理员可见） -->
+  <view wx:if="{{permissions.member_manage && isSuperAdmin}}" class="disband-section">
+    <button class="btn-danger" bindtap="disbandFamily">
+      解散家庭
+    </button>
+    <text class="disband-tip">⚠️ 解散家庭将删除所有数据，不可恢复</text>
+  </view>
+</view>

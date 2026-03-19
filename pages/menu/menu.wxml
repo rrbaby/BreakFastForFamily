@@ -1,0 +1,189 @@
+<!--pages/menu/menu.wxml-->
+<view class="container">
+  <!-- 顶部标题栏 -->
+  <view class="card header">
+    <text class="title">📋 菜单大全</text>
+    <text class="subtitle">{{currentMealTypeName}}餐品</text>
+  </view>
+
+  <!-- 主体内容：侧边栏+菜单列表 -->
+  <view class="main-content">
+    <!-- 左侧餐次切换栏 -->
+    <view class="meal-sidebar">
+      <view
+        class="meal-item {{item.key === selectedMealType ? 'active' : ''}}"
+        wx:for="{{mealTypes}}"
+        wx:key="key"
+        bindtap="switchMealType"
+        data-mealtype="{{item.key}}"
+      >
+        <text class="meal-name">{{item.name}}</text>
+        <view class="meal-indicator" wx:if="{{item.key === selectedMealType}}"></view>
+      </view>
+    </view>
+
+    <!-- 右侧菜单内容区 -->
+    <view class="menu-content">
+      <!-- 分类筛选 -->
+      <scroll-view class="category-scroll" scroll-x>
+        <view class="category-list">
+          <view
+            class="category-item {{item === selectedCategory ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="*this"
+            bindtap="selectCategory"
+            data-category="{{item}}"
+          >
+            {{item}}
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 搜索框 -->
+      <view class="search-bar">
+        <input
+          class="search-input"
+          placeholder="搜索菜品..."
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+        />
+        <text class="search-icon">🔍</text>
+      </view>
+
+      <!-- 菜单列表 - 单行布局 -->
+      <view class="menu-list">
+        <block wx:for="{{menuItems}}" wx:key="_id">
+          <view class="menu-item" bindtap="showMenuDetail" data-item="{{item}}">
+            <view class="menu-item-left">
+              <view class="menu-item-image" wx:if="{{item.imageUrl}}">
+                <image src="{{item.imageUrl}}" mode="aspectFill" />
+              </view>
+              <view class="menu-item-image placeholder" wx:else>
+                <text>🍽️</text>
+              </view>
+            </view>
+
+            <view class="menu-item-content">
+              <text class="menu-item-name">{{item.name}}</text>
+              <text class="menu-item-desc" wx:if="{{item.description}}">{{item.description}}</text>
+            </view>
+
+            <view class="menu-item-right">
+              <button class="add-to-cart-btn" catchtap="quickOrder" data-id="{{item._id}}">+</button>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 空状态提示 -->
+      <view class="empty-tip" wx:if="{{menuItems.length === 0 && !loading}}">
+        <text class="empty-icon">🍽️</text>
+        <text>暂无{{currentMealTypeName}}菜单数据</text>
+        <text class="hint">请联系管理员添加菜品</text>
+      </view>
+
+      <!-- 加载中状态 -->
+      <view class="loading-tip" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 查看已点菜品按钮 -->
+  <view class="cart-btn" bindtap="showOrderedItems">
+    <text class="cart-icon">🛒</text>
+    <view class="cart-badge" wx:if="{{orderedCount > 0}}">
+      <text>{{orderedCount}}</text>
+    </view>
+  </view>
+
+  <!-- 菜品详情弹窗 -->
+  <view class="detail-modal {{showDetail ? 'show' : ''}}" wx:if="{{showDetail}}">
+    <view class="detail-mask" bindtap="closeDetail"></view>
+    <view class="detail-content">
+      <view class="detail-header">
+        <text class="detail-title">菜品详情</text>
+        <text class="detail-close" bindtap="closeDetail">✕</text>
+      </view>
+
+      <!-- 菜品大图 -->
+      <view class="detail-image" wx:if="{{selectedItem.imageUrl}}">
+        <image src="{{selectedItem.imageUrl}}" mode="aspectFill" />
+      </view>
+      <view class="detail-image placeholder" wx:else>
+        <text>🍽️</text>
+      </view>
+
+      <!-- 菜品信息 -->
+      <view class="detail-info">
+        <text class="detail-name">{{selectedItem.name}}</text>
+        <text class="detail-desc" wx:if="{{selectedItem.description}}">{{selectedItem.description}}</text>
+        <view class="detail-meta">
+          <text class="detail-category">{{selectedItem.category}}</text>
+        </view>
+      </view>
+
+      <!-- 点餐次数 -->
+      <view class="detail-stats">
+        <text class="stats-label">历史点餐次数</text>
+        <text class="stats-value">{{selectedItem.orderCount || 0}} 次</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="detail-actions">
+        <button class="action-btn cancel" bindtap="closeDetail">关闭</button>
+        <button class="action-btn primary" bindtap="quickOrderFromDetail">添加到已点</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已点菜品弹窗 -->
+  <view class="ordered-modal {{showOrderedList ? 'show' : ''}}" wx:if="{{showOrderedList}}">
+    <view class="ordered-mask" bindtap="closeOrderedList"></view>
+    <view class="ordered-content">
+      <view class="ordered-header">
+        <text class="ordered-title">已点菜品</text>
+        <text class="ordered-count">共 {{orderedCount}} 份</text>
+        <text class="ordered-close" bindtap="closeOrderedList">✕</text>
+      </view>
+
+      <view class="ordered-list">
+        <block wx:for="{{orderedItems}}" wx:key="_id">
+          <view class="ordered-item">
+            <view class="ordered-item-left">
+              <view class="ordered-item-image" wx:if="{{item.imageUrl}}">
+                <image src="{{item.imageUrl}}" mode="aspectFill" />
+              </view>
+              <view class="ordered-item-image placeholder" wx:else>
+                <text>🍽️</text>
+              </view>
+              <view class="ordered-item-info">
+                <text class="ordered-item-name">{{item.name}}</text>
+                <text class="ordered-item-desc" wx:if="{{item.description}}">{{item.description}}</text>
+              </view>
+            </view>
+            <view class="ordered-item-quantity">
+              <button class="quantity-btn minus" bindtap="decreaseQuantity" data-index="{{index}}">-</button>
+              <text class="quantity-value">{{item.quantity || 1}}</text>
+              <button class="quantity-btn plus" bindtap="increaseQuantity" data-index="{{index}}">+</button>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <view class="ordered-empty" wx:if="{{orderedItems.length === 0}}">
+        <text>暂未点菜</text>
+      </view>
+
+      <view class="ordered-footer">
+        <view class="ordered-summary">
+          <text class="summary-label">共</text>
+          <text class="summary-count">{{orderedCount}}</text>
+          <text class="summary-label">份菜品</text>
+        </view>
+        <button class="ordered-action-btn secondary" bindtap="clearOrderedItems">清空</button>
+        <button class="ordered-action-btn primary" bindtap="submitOrder">提交订单</button>
+      </view>
+    </view>
+  </view>
+</view>
